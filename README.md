@@ -1,9 +1,9 @@
 # VTC Core
 
-Bộ tiện ích dùng chung: Process, UI, UnbiasedTime, GuideMask, pool nội bộ và một số công cụ Editor.
+Bộ tiện ích dùng chung: Process, UnbiasedTime, pool nội bộ và một số công cụ Editor.
 
-Từ 2.0.0, EventManager, FSM, WeightedRandomizer, Extensions và Utils nằm ở các package riêng
-(xem bảng dưới). Namespace và tên class không đổi.
+Từ 2.0.0, EventManager, FSM, WeightedRandomizer, Extensions và Utils nằm ở các package riêng.
+Từ 3.0.0, phần UI (kèm GuideMask) nằm ở VTC UI. Namespace và tên class không đổi.
 
 ## Cài đặt
 
@@ -17,22 +17,21 @@ https://github.com/vtcong2299/VTC_Core-Naba-.git
 >
 > | Package | Dùng cho |
 > |---|---|
-> | [VTC Singleton](https://github.com/vtcong2299/VTC_Singleton) | `Singleton<T>` cho phần UI |
+> | [VTC Singleton](https://github.com/vtcong2299/VTC_Singleton) | `Singleton<T>` |
 > | [VTC Extensions](https://github.com/vtcong2299/VTC_Extensions) | Extensions và Utils |
 > | [VTC Event](https://github.com/vtcong2299/VTC_Event) | EventManager |
 > | [VTC FSM](https://github.com/vtcong2299/VTC_FSM) | Máy trạng thái |
 > | [VTC Weighted Randomizer](https://github.com/vtcong2299/VTC_WeightedRandomizer) | Random có trọng số |
+> | [VTC UI](https://github.com/vtcong2299/VTC_UI) | BaseUI, UIPanel, UIAnim, EdgeSlide, GuideMask |
 
 ### Bắt buộc phải có sẵn trong project
 
 | Thư viện | Vì sao | Cài ở đâu |
 |---|---|---|
-| **uGUI + TextMeshPro** (`com.unity.ugui`) | `Graphic`, `Image`, `Button`, `TMP_Text` | **tự cài** (khai báo trong `package.json`) |
-| **Odin Inspector** | 6 file dùng `Sirenix.OdinInspector` không có `#if` bảo vệ | [Asset Store](https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041) (trả phí) |
-| **DOTween** | 4 file trong `vtcong.ui.runtime` dùng `DG.Tweening` không có `#if` bảo vệ | [Asset Store](https://assetstore.unity.com/packages/tools/animation/dotween-hotween-v2-27676) (bản free đủ dùng) |
+| **uGUI + TextMeshPro** (`com.unity.ugui`) | `TMP_Text`, `UnityEngine.UI` | **tự cài** (khai báo trong `package.json`) |
+| **Odin Inspector** | Công cụ Editor và `ReplaceTMPFont` dùng `Sirenix.OdinInspector` không có `#if` bảo vệ | [Asset Store](https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041) (trả phí) |
 
-Thiếu Odin hoặc DOTween thì package **không biên dịch được**. Hai thư viện này không phải
-package UPM nên không khai báo được trong `package.json` — phải tự cài trước.
+VTC UI (được tự cài) cần thêm **DOTween**, xem README của VTC UI.
 
 ## Cập nhật
 
@@ -50,10 +49,8 @@ Không chạy trong batchmode (CI). Mất mạng thì bỏ qua, không báo lỗ
 
 | Assembly | Nội dung |
 |---|---|
-| `vtcong.core.runtime` | Process, UnbiasedTime, GuideMask, pool nội bộ |
+| `vtcong.core.runtime` | Process, UnbiasedTime, pool nội bộ |
 | `vtcong.core.editor` | Công cụ Editor: AnimatorHashGenerator, toolbar extender, tiện ích |
-| `vtcong.ui.runtime` | UIManager, Quick Engine |
-| `vtcong.ui.editor` | Trình vẽ inspector cho UI |
 
 ## Dependency được cài tự động thế nào
 
@@ -80,6 +77,7 @@ Muốn khai báo tay thì thêm vào `Packages/manifest.json`:
     "com.vtcong.event": "https://github.com/vtcong2299/VTC_Event.git",
     "com.vtcong.fsm": "https://github.com/vtcong2299/VTC_FSM.git",
     "com.vtcong.weightedrandomizer": "https://github.com/vtcong2299/VTC_WeightedRandomizer.git",
+    "com.vtcong.ui": "https://github.com/vtcong2299/VTC_UI.git",
     "com.vtcong.core": "https://github.com/vtcong2299/VTC_Core-Naba-.git"
   }
 }

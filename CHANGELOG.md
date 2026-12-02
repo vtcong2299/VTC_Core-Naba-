@@ -4,6 +4,17 @@ Tất cả thay đổi đáng chú ý của VTC Core được ghi ở đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [3.0.0] - 2026-12-02
+
+### Changed
+- Tách phần UI (`vtcong.ui.runtime`, `vtcong.ui.editor`) và GuideMask ra package VTC UI. Tên
+  assembly, namespace, tên class và GUID của script giữ nguyên. VTC UI được tự cài khi cập nhật Core.
+- Core không còn cần DOTween.
+
+### Fixed
+- Bộ tự cập nhật lấy git URL từ chính package đã cài thay cho danh sách ghi cứng, nên nhận ra mọi
+  package `com.vtcong.*` cài qua GitHub, kể cả package mới như VTC UI.
+
 ## [2.0.0] - 2026-12-02
 
 ### Changed
