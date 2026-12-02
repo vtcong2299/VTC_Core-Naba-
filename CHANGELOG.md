@@ -4,6 +4,25 @@ Tất cả thay đổi đáng chú ý của VTC Core được ghi ở đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.0.0] - 2026-12-02
+
+### Changed
+- Tách EventManager, FSM, WeightedRandomizer, Extensions và Utils ra các package riêng: VTC Event,
+  VTC FSM, VTC Weighted Randomizer, VTC Extensions. Namespace, tên class và GUID của script giữ
+  nguyên. Bốn package này được tự cài khi cập nhật Core.
+- Assembly `vtcong.core.runtime` không còn chứa các module trên. Assembly definition nào đang tham
+  chiếu `vtcong.core.runtime` để dùng chúng phải thêm `vtcong.extensions.runtime`,
+  `vtcong.event.runtime`, `vtcong.fsm.runtime` hoặc `vtcong.weightedrandomizer.runtime`.
+
+### Added
+- `VtcongDependencyInstaller` trong Bootstrap: mỗi lần mở Editor đọc trường `vtcongDependencies`
+  trong `package.json` của mọi package `com.vtcong.*` đã cài và tự cài package phụ thuộc còn thiếu
+  qua git URL. Bỏ qua package đã nằm sẵn trong `Assets/`.
+- Bộ tự cập nhật biết thêm VTC Extensions, VTC Event, VTC FSM và VTC Weighted Randomizer.
+
+### Removed
+- `CoreDependencyInstaller`, thay bằng `VtcongDependencyInstaller`.
+
 ## [1.1.1] - 2026-10-26
 
 ### Fixed

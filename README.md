@@ -1,7 +1,9 @@
 # VTC Core
 
-Bộ tiện ích dùng chung: EventManager, FSM, Process, Extensions, UI, WeightedRandomizer,
-UnbiasedTime, GuideMask, pool nội bộ và một số công cụ Editor.
+Bộ tiện ích dùng chung: Process, UI, UnbiasedTime, GuideMask, pool nội bộ và một số công cụ Editor.
+
+Từ 2.0.0, EventManager, FSM, WeightedRandomizer, Extensions và Utils nằm ở các package riêng
+(xem bảng dưới). Namespace và tên class không đổi.
 
 ## Cài đặt
 
@@ -11,8 +13,15 @@ Unity ▸ **Window ▸ Package Manager ▸ + ▸ Add package from git URL**:
 https://github.com/vtcong2299/VTC_Core-Naba-.git
 ```
 
-> **Phụ thuộc [VTC Singleton](https://github.com/vtcong2299/VTC_Singleton)** (phần UI dùng
-> `Singleton<T>`) — **package tự cài giúp bạn**, không cần làm gì thêm.
+> **Các package phụ thuộc dưới đây được tự cài**, không cần làm gì thêm:
+>
+> | Package | Dùng cho |
+> |---|---|
+> | [VTC Singleton](https://github.com/vtcong2299/VTC_Singleton) | `Singleton<T>` cho phần UI |
+> | [VTC Extensions](https://github.com/vtcong2299/VTC_Extensions) | Extensions và Utils |
+> | [VTC Event](https://github.com/vtcong2299/VTC_Event) | EventManager |
+> | [VTC FSM](https://github.com/vtcong2299/VTC_FSM) | Máy trạng thái |
+> | [VTC Weighted Randomizer](https://github.com/vtcong2299/VTC_WeightedRandomizer) | Random có trọng số |
 
 ### Bắt buộc phải có sẵn trong project
 
@@ -41,7 +50,7 @@ Không chạy trong batchmode (CI). Mất mạng thì bỏ qua, không báo lỗ
 
 | Assembly | Nội dung |
 |---|---|
-| `vtcong.core.runtime` | EventManager, FSM, Process, Extensions, Utils, WeightedRandomizer |
+| `vtcong.core.runtime` | Process, UnbiasedTime, GuideMask, pool nội bộ |
 | `vtcong.core.editor` | Công cụ Editor: AnimatorHashGenerator, toolbar extender, tiện ích |
 | `vtcong.ui.runtime` | UIManager, Quick Engine |
 | `vtcong.ui.editor` | Trình vẽ inspector cho UI |
@@ -51,13 +60,15 @@ Không chạy trong batchmode (CI). Mất mạng thì bỏ qua, không báo lỗ
 Unity Package Manager **không** phân giải được git URL khai báo trong trường
 `dependencies` của `package.json` — chỉ `manifest.json` của project mới nhận git URL.
 
-Nên package này kèm một assembly Editor nhỏ (`*.bootstrap`) chạy lúc editor khởi động:
-nó kiểm tra kiểu `Vtcong.Core.Singleton<T>` có tồn tại không, nếu không thì gọi
-`Client.Add(gitUrl)` để cài VTC Singleton. Assembly đó cố ý không tham chiếu tới
-assembly nào của package, để khi thiếu Singleton nó vẫn biên dịch được và chạy để sửa.
+Nên mỗi package `com.vtcong.*` khai báo phụ thuộc trong trường riêng `vtcongDependencies`
+của `package.json` (tên package, git URL, tên assembly runtime), và kèm một assembly Editor nhỏ
+(`*.bootstrap`) chạy lúc editor khởi động. `VtcongDependencyInstaller` trong đó đọc trường này
+ở mọi package `com.vtcong.*` đã cài, rồi gọi `Client.AddAndRemove` một lần cho các package còn
+thiếu. Phụ thuộc bắc cầu được cài ở lần reload tiếp theo. Assembly bootstrap cố ý không tham
+chiếu tới assembly nào khác, để khi đang thiếu phụ thuộc nó vẫn biên dịch được và chạy để sửa.
 
-Kiểm tra theo kiểu chứ không theo tên package, nên nếu bạn đã có VTC_Singleton nằm
-thẳng trong `Assets/` thì nó sẽ không cài trùng.
+Package phụ thuộc được coi là đã có nếu nó đã cài qua Package Manager hoặc assembly runtime của
+nó đã được nạp, nên nếu bạn để package đó nằm thẳng trong `Assets/` thì nó sẽ không cài trùng.
 
 Muốn khai báo tay thì thêm vào `Packages/manifest.json`:
 
@@ -65,6 +76,10 @@ Muốn khai báo tay thì thêm vào `Packages/manifest.json`:
 {
   "dependencies": {
     "com.vtcong.singleton": "https://github.com/vtcong2299/VTC_Singleton.git",
+    "com.vtcong.extensions": "https://github.com/vtcong2299/VTC_Extensions.git",
+    "com.vtcong.event": "https://github.com/vtcong2299/VTC_Event.git",
+    "com.vtcong.fsm": "https://github.com/vtcong2299/VTC_FSM.git",
+    "com.vtcong.weightedrandomizer": "https://github.com/vtcong2299/VTC_WeightedRandomizer.git",
     "com.vtcong.core": "https://github.com/vtcong2299/VTC_Core-Naba-.git"
   }
 }

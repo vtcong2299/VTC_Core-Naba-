@@ -1,8 +1,8 @@
 {
   "name": "com.vtcong.core",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "displayName": "VTC Core",
-  "description": "Bo tien ich core: EventManager, FSM, Process, Extensions, UI, WeightedRandomizer, UnbiasedTime.",
+  "description": "Bo tien ich core: Process, UI, UnbiasedTime, GuideMask, pool noi bo va cong cu Editor. Tu cai VTC Singleton, Extensions, Event, FSM, WeightedRandomizer.",
   "unity": "2021.3",
   "author": {
     "name": "vtcong2299",
@@ -15,5 +15,12 @@
   "keywords": ["core", "utility", "framework", "unity"],
   "dependencies": {
     "com.unity.ugui": "2.0.0"
-  }
+  },
+  "vtcongDependencies": [
+    { "name": "com.vtcong.singleton", "url": "https://github.com/vtcong2299/VTC_Singleton.git", "assembly": "vtcong.singleton.runtime" },
+    { "name": "com.vtcong.extensions", "url": "https://github.com/vtcong2299/VTC_Extensions.git", "assembly": "vtcong.extensions.runtime" },
+    { "name": "com.vtcong.event", "url": "https://github.com/vtcong2299/VTC_Event.git", "assembly": "vtcong.event.runtime" },
+    { "name": "com.vtcong.fsm", "url": "https://github.com/vtcong2299/VTC_FSM.git", "assembly": "vtcong.fsm.runtime" },
+    { "name": "com.vtcong.weightedrandomizer", "url": "https://github.com/vtcong2299/VTC_WeightedRandomizer.git", "assembly": "vtcong.weightedrandomizer.runtime" }
+  ]
 }

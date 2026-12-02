@@ -3,6 +3,8 @@
     "rootNamespace": "Vtcong.UI",
     "references": [
         "UnityEngine.UI",
+        "vtcong.extensions.runtime",
+        "vtcong.event.runtime",
         "vtcong.core.runtime",
         "vtcong.singleton.runtime",
         "Unity.TextMeshPro"
