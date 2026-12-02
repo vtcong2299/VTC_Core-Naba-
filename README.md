@@ -1,7 +1,7 @@
 # VTC Core
 
 Bộ tiện ích dùng chung: Process, UnbiasedTime, pool nội bộ và một số công cụ Editor.
-Từ 4.0.0, các component lẻ trong `_Orther` chuyển sang VTC Extensions và VTC UI.
+Từ 4.0.0, các component lẻ trong `_Orther` không còn nằm trong package.
 
 Từ 2.0.0, EventManager, FSM, WeightedRandomizer, Extensions và Utils nằm ở các package riêng.
 Từ 3.0.0, phần UI (kèm GuideMask) nằm ở VTC UI. Namespace và tên class không đổi.
