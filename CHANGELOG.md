@@ -4,6 +4,13 @@ Tất cả thay đổi đáng chú ý của VTC Core được ghi ở đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [4.0.0] - 2026-12-02
+
+### Removed
+- Thư mục `_Orther`. `BigNumberExtension`, `BotPoint`, `SC_FPSCounter` chuyển sang VTC Extensions,
+  `ReplaceTMPFont` chuyển sang VTC UI (GUID giữ nguyên).
+- `CameraFoward`. Dùng `Vtcong.Extensions.CameraForward` trong VTC Extensions.
+
 ## [3.0.0] - 2026-12-02
 
 ### Changed

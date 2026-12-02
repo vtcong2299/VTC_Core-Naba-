@@ -1,6 +1,7 @@
 # VTC Core
 
 Bộ tiện ích dùng chung: Process, UnbiasedTime, pool nội bộ và một số công cụ Editor.
+Từ 4.0.0, các component lẻ trong `_Orther` chuyển sang VTC Extensions và VTC UI.
 
 Từ 2.0.0, EventManager, FSM, WeightedRandomizer, Extensions và Utils nằm ở các package riêng.
 Từ 3.0.0, phần UI (kèm GuideMask) nằm ở VTC UI. Namespace và tên class không đổi.
@@ -29,7 +30,7 @@ https://github.com/vtcong2299/VTC_Core-Naba-.git
 | Thư viện | Vì sao | Cài ở đâu |
 |---|---|---|
 | **uGUI + TextMeshPro** (`com.unity.ugui`) | `TMP_Text`, `UnityEngine.UI` | **tự cài** (khai báo trong `package.json`) |
-| **Odin Inspector** | Công cụ Editor và `ReplaceTMPFont` dùng `Sirenix.OdinInspector` không có `#if` bảo vệ | [Asset Store](https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041) (trả phí) |
+| **Odin Inspector** | Công cụ Editor dùng `Sirenix.OdinInspector` không có `#if` bảo vệ | [Asset Store](https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041) (trả phí) |
 
 VTC UI (được tự cài) cần thêm **DOTween**, xem README của VTC UI.
 

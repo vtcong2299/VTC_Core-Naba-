@@ -1,6 +1,6 @@
 {
   "name": "com.vtcong.core",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "displayName": "VTC Core",
   "description": "Bo tien ich core: Process, UnbiasedTime, pool noi bo va cong cu Editor. Tu cai VTC Singleton, Extensions, Event, FSM, WeightedRandomizer, UI.",
   "unity": "2021.3",
